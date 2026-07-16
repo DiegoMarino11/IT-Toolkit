@@ -1,3 +1,7 @@
+import os
+import platform
+import socket
+
 import psutil
 
 
@@ -11,3 +15,23 @@ def get_ram():
 
 def get_disk():
     return psutil.disk_usage("C:\\").percent
+
+
+def get_hostname():
+    return socket.gethostname()
+
+
+def get_user():
+    return os.getlogin()
+
+
+def get_os():
+    return platform.system() + " " + platform.release()
+
+
+def get_processor():
+    return platform.processor()
+
+
+def get_architecture():
+    return platform.machine()

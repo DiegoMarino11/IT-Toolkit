@@ -1,9 +1,10 @@
 import customtkinter as ctk
 
-from ui.components.sidebar import Sidebar
+from ui.components.navigation.sidebar import Sidebar
 from ui.components.layout.header import Header
 from ui.pages.dashboard import Dashboard
-from ui.components.card import Card
+from ui.components.widgets.card import Card
+
 
 def start():
 

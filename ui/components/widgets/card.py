@@ -2,7 +2,9 @@ import customtkinter as ctk
 
 
 class Card(ctk.CTkFrame):
+
     def __init__(self, master, titulo, valor):
+
         super().__init__(
             master,
             corner_radius=15,
@@ -19,9 +21,12 @@ class Card(ctk.CTkFrame):
         )
         titulo_label.pack(pady=(20, 5))
 
-        valor_label = ctk.CTkLabel(
+        self.valor_label = ctk.CTkLabel(
             self,
             text=valor,
             font=("Segoe UI", 32)
         )
-        valor_label.pack()
+        self.valor_label.pack()
+
+    def set_value(self, value):
+        self.valor_label.configure(text=value)

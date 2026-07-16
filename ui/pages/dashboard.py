@@ -1,6 +1,6 @@
 import customtkinter as ctk
 
-from ui.components.card import Card
+from ui.components.widgets.card import Card
 from core.system import get_cpu, get_ram, get_disk
 
 
@@ -13,15 +13,13 @@ class Dashboard(ctk.CTkFrame):
         self.grid_columnconfigure((0, 1), weight=1)
         self.grid_rowconfigure((0, 1), weight=1)
 
-        cpu = get_cpu()
-        ram = get_ram()
-        disk = get_disk()
-
-        Card(
+        # CPU
+        self.cpu_card = Card(
             self,
             "🖥 CPU",
-            f"{cpu:.1f}%"
-        ).grid(
+            "--%"
+        )
+        self.cpu_card.grid(
             row=0,
             column=0,
             padx=15,
@@ -29,11 +27,13 @@ class Dashboard(ctk.CTkFrame):
             sticky="nsew"
         )
 
-        Card(
+        # RAM
+        self.ram_card = Card(
             self,
             "💾 RAM",
-            f"{ram:.1f}%"
-        ).grid(
+            "--%"
+        )
+        self.ram_card.grid(
             row=0,
             column=1,
             padx=15,
@@ -41,11 +41,13 @@ class Dashboard(ctk.CTkFrame):
             sticky="nsew"
         )
 
-        Card(
+        # Disco
+        self.disk_card = Card(
             self,
             "💽 Disco",
-            f"{disk:.1f}%"
-        ).grid(
+            "--%"
+        )
+        self.disk_card.grid(
             row=1,
             column=0,
             padx=15,
@@ -53,14 +55,28 @@ class Dashboard(ctk.CTkFrame):
             sticky="nsew"
         )
 
-        Card(
+        # Rede
+        self.network_card = Card(
             self,
             "🌐 Rede",
             "Online"
-        ).grid(
+        )
+        self.network_card.grid(
             row=1,
             column=1,
             padx=15,
             pady=15,
             sticky="nsew"
         )
+
+        # Inicia a atualização automática
+        self.atualizar_dashboard()
+
+    def atualizar_dashboard(self):
+
+        self.cpu_card.set_value(f"{get_cpu():.1f}%")
+        self.ram_card.set_value(f"{get_ram():.1f}%")
+        self.disk_card.set_value(f"{get_disk():.1f}%")
+
+        # Atualiza novamente em 1 segundo
+        self.after(1000, self.atualizar_dashboard)
